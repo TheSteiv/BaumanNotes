@@ -1,0 +1,22 @@
+.selectAllDiv{
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.newGroupButton{
+    background-color: var(--bright-color-dark);
+    color: #000;
+    border: none;
+    width: 240px;
+    height: 45px;
+}
+
+.groups_block{
+    background-color: var(--dark-grey-dark);
+    width: 260px;
+    height: 260px;
+    margin-top: 10px;
+    border-radius: 10px;
+    padding: 10px;
+}

@@ -2,20 +2,38 @@ import { useState } from "react";
 import "./NewGroupForm.css"
 import { usePopup } from '@/components/PopupContext/PopupContext';
 
-export function NewGroupForm(){
+type Group = {
+  id: number;
+  title: string;
+  selected: boolean;
+};
+
+type NewGroupFormProps = {
+  onAdd: (newGroup: Group) => void;
+};
+
+export function NewGroupForm({ onAdd }: NewGroupFormProps){
     const { openPopup, closePopup } = usePopup();
+    
 
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     closePopup();
+    
     const elements = e.currentTarget.elements;
 
 
     const data = {
-        name: (elements.namedItem('name') as HTMLInputElement).value,
+        name: (elements.namedItem('name') as HTMLInputElement).value.trim(),
     };
+
+    onAdd({
+      id: Date.now(),
+      title: data.name.trim(),
+      selected: false,
+    });
+    
     console.log(data);
-    alert(`Вы создали новую группу ${data['name']}`);
     }
 
     return(

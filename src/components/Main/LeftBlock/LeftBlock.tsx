@@ -1,16 +1,14 @@
 import './LeftBlock.css';
 import * as React from "react"
 import { Calendar } from "@/components/ui/calendar"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { NewGroupForm } from './NewGroupForm/NewGroupForm';
-import { usePopup } from '@/components/PopupContext/PopupContext';
+import { Groups } from './Groups/Groups';
+
 
 
 function LeftBlock() {
   const [date, setDate] = React.useState<Date | undefined>(undefined)
   const [timeZone, setTimeZone] = React.useState<string | undefined>(undefined)
-  const { openPopup, closePopup } = usePopup();
  
   React.useEffect(() => {
     setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
@@ -36,15 +34,9 @@ function LeftBlock() {
           </CardContent>
         </Card>
         <h1>{date?.toDateString()}</h1>
-
-
-
+        
         <h2>Группы {}</h2>
-        <div className="groups_block">
-          <Button onClick={() => openPopup(<NewGroupForm />)} className='newGroupButton'>
-            Добавить группу
-          </Button>
-        </div>
+        <Groups />
       </div>
 
     </>
