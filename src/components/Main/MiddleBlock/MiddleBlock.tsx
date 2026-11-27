@@ -34,7 +34,7 @@ function MiddleBlock() {
             tasks.map((task) => {
                 if (task.id === id) {
                     return { ...task, completed: !completed }
-                }
+                }   
                 return task;
             }).toSorted((a, b) =>
                 (a.year - b.year) ||

@@ -3,18 +3,14 @@ import * as React from "react"
 import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import { useState } from 'react';
 import { NewGroupForm } from './NewGroupForm/NewGroupForm';
+import { usePopup } from '@/components/PopupContext/PopupContext';
 
 
 function LeftBlock() {
   const [date, setDate] = React.useState<Date | undefined>(undefined)
   const [timeZone, setTimeZone] = React.useState<string | undefined>(undefined)
+  const { openPopup, closePopup } = usePopup();
  
   React.useEffect(() => {
     setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
@@ -45,12 +41,9 @@ function LeftBlock() {
 
         <h2>Группы {}</h2>
         <div className="groups_block">
-          <Popover>
-            <PopoverTrigger render={<Button variant="outline" className="newGroupButton">Новая группа</Button>} />
-            <PopoverContent className="w-64 popover" align="start">
-              <NewGroupForm />
-            </PopoverContent>
-          </Popover>
+          <Button onClick={() => openPopup(<NewGroupForm />)} className='newGroupButton'>
+            Добавить группу
+          </Button>
         </div>
       </div>
 

@@ -5,10 +5,11 @@ import SettingsPage from '../SettingsPage/SettingsPage';
 import LoginPage from '../LoginPage/LoginPage';
 import './App.css';
 import { Navigate, Route, Routes } from 'react-router';
+import { PopupProvider } from "../PopupContext//PopupContext";
 
 function App() {
   return (
-    <>
+    <PopupProvider>
       <Routes>
           <Route element={<Layout />}>
             <Route index element={<Main />} />
@@ -16,7 +17,7 @@ function App() {
             <Route path='/login' element={<LoginPage />} />
           </Route>
       </Routes>
-    </>
+    </PopupProvider>
   );
 }
 

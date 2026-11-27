@@ -78,14 +78,7 @@
     background-color: var(--bright-color-dark);
     color: #000;
     border: none;
-    width: 100px;
+    width: 120px;
+    height: 45px;
 }
 
-.popover{
-    background-color: var(--middle-grey-dark);
-    color: #fff;
-    padding: 15px;
-    border: 3px solid var(--dark-grey-dark);
-    width: 300px;
-    height: 185px;
-}
