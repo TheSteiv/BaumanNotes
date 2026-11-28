@@ -7,16 +7,7 @@ import {
     ItemDescription,
     ItemTitle,
 } from "@/components/ui/item"
-
-type Task = {
-  id: number,
-  title: string,
-  completed: boolean,
-  day: number,
-  month: number,
-  year: number,
-  time: number,
-}
+import {type Task } from "../MiddleBlock"
 
 type TodoItemProps = {
     task: Task
@@ -36,7 +27,7 @@ function TodoItem({ task, changeCompletedTask }: TodoItemProps) {
                     </ItemTitle>
 
                     <ItemDescription className="text-zinc-400 group-data-[completed=true]/item:text-zinc-500">
-                        id:{task.id}, {task.completed ? 'Выполнено' : 'В работе'}, year:{task.year}, month:{task.month}, day:{task.day}, time:{task.time}
+                        id:{task.id}, {task.completed ? 'Выполнено' : 'В работе'}, year:{task.year}, month:{task.month}, day:{task.day}, time:{task.time}, group:{task.group}
                     </ItemDescription>
                 </ItemContent>
 

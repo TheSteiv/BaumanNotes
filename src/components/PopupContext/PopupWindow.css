@@ -36,11 +36,12 @@
 .popup{
     position: fixed;
     width: 400px;
-    height: 300px;
+    height: auto;
+    max-height: 90vh; 
     background-color: var(--dark-grey-dark);
     border-radius: 10px;
-
     animation: popIn 0.25s ease-out forwards;
+    overflow-y: auto;
 }
 
 .popupContent{

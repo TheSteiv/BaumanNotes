@@ -3,10 +3,16 @@ import * as React from "react"
 import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent } from "@/components/ui/card"
 import { Groups } from './Groups/Groups';
+import { type Group } from '../LeftBlock/Groups/Groups';
 
+type LeftBlockProps = {
+  groups: Group[];
+  onAddGroup: (newGroup: Group) => void;
+  onToggleGroup: (id: number) => void;
+  onToggleAll: (nextValue: boolean) => void;
+};
 
-
-function LeftBlock() {
+function LeftBlock({ groups, onAddGroup, onToggleGroup, onToggleAll }: LeftBlockProps) {
   const [date, setDate] = React.useState<Date | undefined>(undefined)
   const [timeZone, setTimeZone] = React.useState<string | undefined>(undefined)
  
@@ -36,7 +42,12 @@ function LeftBlock() {
         <h1>{date?.toDateString()}</h1>
         
         <h2>Группы {}</h2>
-        <Groups />
+        <Groups 
+          groups={groups} 
+          onAddGroup={onAddGroup} 
+          onToggleGroup={onToggleGroup} 
+          onToggleAll={onToggleAll} 
+        />
       </div>
 
     </>

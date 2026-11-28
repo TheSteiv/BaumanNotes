@@ -27,11 +27,13 @@ export function NewGroupForm({ onAdd }: NewGroupFormProps){
         name: (elements.namedItem('name') as HTMLInputElement).value.trim(),
     };
 
-    onAdd({
-      id: Date.now(),
-      title: data.name.trim(),
-      selected: false,
-    });
+    if (data.name){
+        onAdd({
+        id: Date.now(),
+        title: data.name.trim(),
+        selected: false,
+        });
+    }
     
     console.log(data);
     }
