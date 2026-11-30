@@ -12,9 +12,10 @@ import {type Task } from "../MiddleBlock"
 type TodoItemProps = {
     task: Task
     changeCompletedTask: (id: number, completed: boolean) => void
+    onDeleteTask: (deletedTask: Task) => void
 };
 
-function TodoItem({ task, changeCompletedTask }: TodoItemProps) {
+function TodoItem({ task, changeCompletedTask, onDeleteTask}: TodoItemProps) {
     return (
         <>
             <Item
@@ -34,12 +35,35 @@ function TodoItem({ task, changeCompletedTask }: TodoItemProps) {
                 <ItemActions>
                     <Button
                         size="icon"
-                        className="size-8 rounded-md border border-zinc-700 bg-zinc-800 text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-zinc-700 hover:text-white group-data-[completed=true]/item:bg-zinc-800/50 group-data-[completed=true]/item:text-zinc-400"
+                        className="doneTaskButton size-8 rounded-md border border-zinc-700 bg-zinc-800 text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-zinc-700 hover:text-white group-data-[completed=true]/item:bg-zinc-800/50 group-data-[completed=true]/item:text-zinc-400"
                         onClick={() => changeCompletedTask(task.id, task.completed)}
                     >
-                        {task.completed ? "✓" : "+"}
+                        {task.completed ? "✓" : ""}
                     </Button>
+                    <button 
+                    type="button" 
+                    className="deleteTaskButton" 
+                    aria-label="Удалить задачу"
+                    onClick={() => onDeleteTask(task)}
+                    >
+                    <svg 
+                        width="25" 
+                        height="25" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                    >
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                    </svg>
+                    </button>
+
                 </ItemActions>
+                
             </Item>
         </>
     );

@@ -45,6 +45,10 @@ function MiddleBlock({ groups }: MiddleBlockProps) {
         setTasks((prev) => sortTasks([...prev, newTask]));
     };
 
+    const deleteTask = (deletedTask: Task) => {
+        setTasks((prev) => prev.filter((task) => task != deletedTask));
+    };
+
     const changeCompletedTask = (id: number, completed: boolean) => {
         setTasks((tasks) =>
             sortTasks(
@@ -75,7 +79,9 @@ function MiddleBlock({ groups }: MiddleBlockProps) {
             <TodoList tasks={filteredTasks} 
             changeCompletedTask={changeCompletedTask} 
             groups={groups}
-            onAddTask={addTask}/>
+            onAddTask={addTask}
+            onDeleteTask={deleteTask}
+            />
         </div>
     );
 }

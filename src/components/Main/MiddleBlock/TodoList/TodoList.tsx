@@ -13,14 +13,11 @@ type TodoListProps = {
   changeCompletedTask: (id: number, completed: boolean) => void
   groups: Group[]
   onAddTask: (newTask: Task) => void
+  onDeleteTask: (deletedTask: Task) => void
 }
 
-function TodoList({ tasks, changeCompletedTask, groups, onAddTask}: TodoListProps) {
+function TodoList({ tasks, changeCompletedTask, groups, onAddTask, onDeleteTask}: TodoListProps) {
   const { openPopup, closePopup } = usePopup();
-  
-  if (tasks.length === 0) {
-    return <div className="text-zinc-400">Задач нету</div>
-  }
 
   return (
     <div className="flex flex-col gap-3">
@@ -30,6 +27,9 @@ function TodoList({ tasks, changeCompletedTask, groups, onAddTask}: TodoListProp
         onClick={() => openPopup(<NewTaskForm groups={groups} onAdd={onAddTask}/>)}
         className="newTaskButton">Добавить задачу</Button>
       </div>
+      {(tasks.length === 0) ? 
+        (<div className="text-zinc-400">Задач в выбранных группах нету</div>) :
+      (
       <ul className="flex flex-col gap-2">
         {tasks.map((task, index) => {
           const prevTask = tasks[index - 1]
@@ -52,11 +52,13 @@ function TodoList({ tasks, changeCompletedTask, groups, onAddTask}: TodoListProp
               <TodoItem
                 task={task}
                 changeCompletedTask={changeCompletedTask}
+                onDeleteTask={onDeleteTask}
               />
             </li>
           )
         })}
       </ul>
+      )}
     </div>
   )
 }
