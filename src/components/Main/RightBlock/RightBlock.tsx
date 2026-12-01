@@ -5,9 +5,15 @@ function RightBlock() {
         <>
             <div className="RightBlock">
                 <h2>Четверг</h2>
-                <DayScheduleList/>
+                <DayScheduleList
+                    startTime="12:00"
+                    endTime="12:30"
+                    room="666х"
+                    type="Лекция"
+                    teacher="Афанаша"
+                    subject="Теоретическая информатика"
+                />
             </div>
-
         </>
     );
 }
