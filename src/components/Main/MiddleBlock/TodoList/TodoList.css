@@ -1,0 +1,12 @@
+.middleHead{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.newTaskButton{
+    background-color: var(--bright-color-dark);
+    color: #000;
+    width: 150px;
+}

@@ -1,0 +1,52 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.popupOverlay{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height:100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    margin: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.25s ease-out forwards;
+}
+
+.popup{
+    position: fixed;
+    width: 400px;
+    height: auto;
+    max-height: 90vh; 
+    background-color: var(--dark-grey-dark);
+    border-radius: 10px;
+    animation: popIn 0.25s ease-out forwards;
+    overflow-y: auto;
+}
+
+.popupContent{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}

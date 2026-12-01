@@ -1,0 +1,158 @@
+form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+h2{
+    font-size: 20px;
+    margin: 0;
+}
+
+.nameInput{
+    border: 1px solid var(--light-grey-dark);
+    width: 270px;
+    height: 50px;
+    background-color: var(--dark-grey-dark);
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    padding: 10px;
+    margin-top: 15px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  
+  .nameInput:focus{
+    border: 1px solid var(--bright-color-dark);
+    /* box-shadow: 0 0 0 1px rgba(132, 204, 22, 0.25); */
+  }
+  
+  .nameInput:hover, .date-time-input:hover, .group-select:hover{
+      border: 1px solid var(--bright-color-dark);
+  }
+  
+
+  .submitButton{
+    background-color: var(--bright-color-dark);
+    color: black;
+    width: 270px;
+    height: 40px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.group-select,
+.group-select::picker(select) {
+  appearance: base-select;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+
+.group-select::picker(select) {
+  margin: 4px 0 0; /* небольшой отступ списка от кнопки сверху */
+}
+
+.group-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 270px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  margin-top: 10px;
+  
+  color: #ffffff;
+  background-color: var(--dark-grey-dark);
+  border: 1px solid var(--light-grey-dark);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+
+/* 3. Стрелка справа */
+.group-select::picker-icon {
+  color: #9ca3af;
+  transition: transform 0.2s ease;
+}
+
+/* Поворот стрелки при открытии */
+.group-select:open::picker-icon {
+  transform: rotate(180deg);
+}
+
+.group-select::picker(select) {
+  margin-top: 6px;
+  padding: 6px;
+  width: anchor-size(width); /* ширина списка строго равна ширине кнопки */
+  
+  background-color: #2b2f33;
+  border: 1px solid #495057;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.group-select option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  
+  color: #f3f4f6;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.group-select option:hover {
+  background-color: var(--dark-grey-dark);
+}
+
+/* Выбранный пункт */
+.group-select option:checked {
+  background-color: rgba(132, 204, 22, 0.15);
+  color: var(--bright-color-dark);
+}
+
+/* Галочка у выбранного пункта */
+.group-select option::checkmark {
+  color: var(--bright-color-dark);
+}
+
+.date-time-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.date-time-input {
+  flex: 1; /* Делит ширину пополам между датой и временем */
+  background-color: transparent;
+  border: 1px solid var(--light-grey-dark); /* Подберите точный цвет рамки как у .nameInput */
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #f3f4f6;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  color-scheme: dark;
+}
+
+.date-time-input:focus{
+    border: 1px solid var(--bright-color-dark);
+}
+
+.date-time-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.date-time-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+

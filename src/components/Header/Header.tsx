@@ -7,6 +7,7 @@ function Header() {
         <header className='main-header'>
             <Link to={'/'}>
                 <div className="logo">
+                    <img src="public\favicon.png" alt="" width="45px"/>
                     <h2>BaumanNotes</h2>
                 </div>
             </Link>

@@ -1,6 +1,12 @@
-
+form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
 h2{
     font-size: 20px;
+    margin: 0;
 }
 
 .nameInput{
@@ -18,9 +24,8 @@ h2{
 .submitButton{
     background-color: var(--bright-color-dark);
     color: black;
-    width: 100px;
+    width: 200px;
     height: 40px;
     border: none;
     border-radius: 5px;
-    margin-top: 15px;
 }

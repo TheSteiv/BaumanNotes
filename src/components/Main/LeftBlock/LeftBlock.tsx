@@ -1,18 +1,18 @@
 import './LeftBlock.css';
 import * as React from "react"
 import { Calendar } from "@/components/ui/calendar"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import { useState } from 'react';
-import { NewGroupForm } from './NewGroupForm/NewGroupForm';
+import { Groups } from './Groups/Groups';
+import { type Group } from '../LeftBlock/Groups/Groups';
 
+type LeftBlockProps = {
+  groups: Group[];
+  onAddGroup: (newGroup: Group) => void;
+  onToggleGroup: (id: number) => void;
+  onToggleAll: (nextValue: boolean) => void;
+};
 
-function LeftBlock() {
+function LeftBlock({ groups, onAddGroup, onToggleGroup, onToggleAll }: LeftBlockProps) {
   const [date, setDate] = React.useState<Date | undefined>(undefined)
   const [timeZone, setTimeZone] = React.useState<string | undefined>(undefined)
  
@@ -40,18 +40,14 @@ function LeftBlock() {
           </CardContent>
         </Card>
         <h1>{date?.toDateString()}</h1>
-
-
-
+        
         <h2>Группы {}</h2>
-        <div className="groups_block">
-          <Popover>
-            <PopoverTrigger render={<Button variant="outline" className="newGroupButton">Новая группа</Button>} />
-            <PopoverContent className="w-64 popover" align="start">
-              <NewGroupForm />
-            </PopoverContent>
-          </Popover>
-        </div>
+        <Groups 
+          groups={groups} 
+          onAddGroup={onAddGroup} 
+          onToggleGroup={onToggleGroup} 
+          onToggleAll={onToggleAll} 
+        />
       </div>
 
     </>

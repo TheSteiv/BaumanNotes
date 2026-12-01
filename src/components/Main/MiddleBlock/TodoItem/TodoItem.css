@@ -1,4 +1,30 @@
 .item{
     padding: 5px;
     background-color: var(--dark-grey-dark);
+    transition: 0.1s;
+}
+
+.deleteTaskButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 10px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--light-grey-dark);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+}
+
+.deleteTaskButton:hover {
+  /* Теперь цвет плавно перетекает сразу из серого в красный без белой вспышки */
+  color: #ff5f5f; 
+  background-color: rgba(255, 95, 95, 0.12);
+}
+
+.deleteTaskButton:active, .doneTaskButton:active {
+  transform: scale(0.92);
 }

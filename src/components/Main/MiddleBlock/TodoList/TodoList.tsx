@@ -1,29 +1,35 @@
 import TodoItem from "../TodoItem/TodoItem"
 import "./TodoList.css"
+import {type Task } from "../MiddleBlock"
+import { Button } from "@/components/ui/button"
+import { usePopup } from '@/components/PopupContext/PopupContext';
+import { type Group } from '../../LeftBlock/Groups/Groups';
+import { NewTaskForm } from "../NewTaskForm/NewTaskForm";
 
-type Task = {
-  id: number,
-  title: string,
-  completed: boolean,
-  day: number,
-  month: number,
-  year: number,
-  time: number,
-}
+
 
 type TodoListProps = {
   tasks: Task[]
   changeCompletedTask: (id: number, completed: boolean) => void
+  groups: Group[]
+  onAddTask: (newTask: Task) => void
+  onDeleteTask: (deletedTask: Task) => void
 }
 
-function TodoList({ tasks, changeCompletedTask }: TodoListProps) {
-  if (tasks.length === 0) {
-    return <div className="text-zinc-400">Задач нету</div>
-  }
+function TodoList({ tasks, changeCompletedTask, groups, onAddTask, onDeleteTask}: TodoListProps) {
+  const { openPopup, closePopup } = usePopup();
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold text-zinc-100">Список задач</h2>
+      <div className="middleHead">
+        <h2 className="text-lg font-semibold text-zinc-100">Список задач</h2>
+        <Button 
+        onClick={() => openPopup(<NewTaskForm groups={groups} onAdd={onAddTask}/>)}
+        className="newTaskButton">Добавить задачу</Button>
+      </div>
+      {(tasks.length === 0) ? 
+        (<div className="text-zinc-400">Задач в выбранных группах нету</div>) :
+      (
       <ul className="flex flex-col gap-2">
         {tasks.map((task, index) => {
           const prevTask = tasks[index - 1]
@@ -46,11 +52,13 @@ function TodoList({ tasks, changeCompletedTask }: TodoListProps) {
               <TodoItem
                 task={task}
                 changeCompletedTask={changeCompletedTask}
+                onDeleteTask={onDeleteTask}
               />
             </li>
           )
         })}
       </ul>
+      )}
     </div>
   )
 }

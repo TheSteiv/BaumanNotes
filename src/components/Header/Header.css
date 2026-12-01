@@ -41,3 +41,10 @@
 Link:hover, button:hover{
   cursor: pointer;
 }
+
+.logo{
+  width: 260px;
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+}
