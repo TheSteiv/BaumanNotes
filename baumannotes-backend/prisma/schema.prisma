@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int         @id @default(autoincrement())
+  login         String      @unique
+  passwordHash  String
+  bmstuGroupId  String?
+  createdAt     DateTime    @default(now())
+
+  groups        TaskGroup[]
+  tasks         Task[]
+}
+
+model TaskGroup {
+  id        Int      @id @default(autoincrement())
+  name      String
+  isDefault Boolean  @default(false)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks     Task[]
+}
+
+model Task {
+  id          Int       @id @default(autoincrement())
+  title       String
+  isCompleted Boolean   @default(false)
+  year        Int?
+  month       Int?
+  day         Int?
+  time        String?
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  groupId     Int
+  group       TaskGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+}
