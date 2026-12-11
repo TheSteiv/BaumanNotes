@@ -1,3 +1,66 @@
-h1{
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  margin-top: 100px;
+  gap: 0;
+}
+
+.AuthBlock {
+  background-color: var(--middle-grey-dark);
+  width: 300px;
+  border-radius: 10px 10px 0 0;
+  padding: 20px;
+  color: oklab(71.307% 0.0011 0.00026);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+
+.password_inp, .login_inp {
+    border: 2px solid var(--dark-grey-dark);
+    width: 200px;
+    height: 50px;
+    background-color: transparent;
+    border-radius: 5px;
     color: white;
+    font-size: 15px;
+    padding: 10px;
+    margin-top: 15px;
+}
+
+.login-btn { 
+    background-color: var(--bright-color-dark);
+    color: black;
+    width: 200px;
+    height: 40px;
+    border: none;
+    border-radius: 5px;
+}
+
+.register-btn {
+  width: 300px;           
+  padding: 12px;
+  border: none;
+  border-radius: 0 0 10px 10px; 
+  background: var(--middle-grey-dark);
+  color: var(--bright-color-dark);  
+  cursor: pointer;
+  border-top: 2px solid #555; 
+}
+
+.password_inp:focus, .login_inp:focus{
+    border: 1px solid var(--bright-color-dark);
+}
+
+.password_inp:hover, .login_inp:hover{
+    border: 1px solid var(--bright-color-dark);
+}
+
+.password_inp::placeholder, .login_inp::placeholder{
+    color: var(--light-grey-dark);
 }
