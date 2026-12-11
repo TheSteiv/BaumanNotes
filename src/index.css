@@ -61,3 +61,19 @@
     color: var(--foreground);
   }
 }
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--middle-grey-dark);
+    border-radius: 0 100px 100px 100px;
+    cursor: pointer;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bright-color-dark);
+    border-radius: 100px;
+    cursor: pointer;
+}

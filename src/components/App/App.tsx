@@ -1,11 +1,11 @@
 import Layout from '../../Layout';
 import Header from '../Header/Header';
-import Main from '../Main/Main';
-import SettingsPage from '../SettingsPage/SettingsPage';
-import LoginPage from '../LoginPage/LoginPage';
+import Main from '../../pages/Main/Main';
+import SettingsPage from '../../pages/SettingsPage/SettingsPage';
+import LoginPage from '../../pages/LoginPage/LoginPage';
 import './App.css';
 import { Navigate, Route, Routes } from 'react-router';
-import { PopupProvider } from "../PopupContext//PopupContext";
+import { PopupProvider } from "../../providers/PopupProvider/PopupContext";
 
 function App() {
   return (

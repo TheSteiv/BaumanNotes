@@ -3,7 +3,7 @@ import * as React from "react"
 import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent } from "@/components/ui/card"
 import { Groups } from './Groups/Groups';
-import { type Group } from '../LeftBlock/Groups/Groups';
+import { type Group } from './Groups/Groups';
 
 type LeftBlockProps = {
   groups: Group[];

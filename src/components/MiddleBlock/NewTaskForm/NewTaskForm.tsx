@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./NewTaskForm.css"
-import { usePopup } from '@/components/PopupContext/PopupContext';
-import { type Group } from '@/components/Main/LeftBlock/Groups/Groups';
+import { usePopup } from '@/providers/PopupProvider/PopupContext';
+import { type Group } from '@/components/LeftBlock/Groups/Groups';
 import {type Task } from "../MiddleBlock"
 
 type NewTaskFormProps = {

@@ -2,8 +2,8 @@ import TodoItem from "../TodoItem/TodoItem"
 import "./TodoList.css"
 import {type Task } from "../MiddleBlock"
 import { Button } from "@/components/ui/button"
-import { usePopup } from '@/components/PopupContext/PopupContext';
-import { type Group } from '../../LeftBlock/Groups/Groups';
+import { usePopup } from '@/providers/PopupProvider/PopupContext';
+import { type Group } from '../../../components/LeftBlock/Groups/Groups';
 import { NewTaskForm } from "../NewTaskForm/NewTaskForm";
 
 

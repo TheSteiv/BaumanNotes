@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./NewGroupForm.css"
-import { usePopup } from '@/components/PopupContext/PopupContext';
+import { usePopup } from '@/providers/PopupProvider/PopupContext';
 
 type Group = {
   id: number;

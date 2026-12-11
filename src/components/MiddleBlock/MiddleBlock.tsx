@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import './MiddleBlock.css'
 import TodoList from './TodoList/TodoList';
-import { type Group } from '../LeftBlock/Groups/Groups';
+import { type Group } from '../../components/LeftBlock/Groups/Groups';
 
 
 export type Task = {

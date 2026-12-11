@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { GroupList } from "./GroupList/GroupList";
 import { NewGroupForm } from "./NewGroupForm/NewGroupForm";
-import { usePopup } from '@/components/PopupContext/PopupContext';
+import { usePopup } from '@/providers/PopupProvider/PopupContext';
 import { Button } from "@/components/ui/button"
 import "./Groups.css"
 

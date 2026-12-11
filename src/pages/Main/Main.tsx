@@ -1,9 +1,9 @@
-import LeftBlock from "./LeftBlock/LeftBlock"
-import MiddleBlock from "./MiddleBlock/MiddleBlock"
+import LeftBlock from "../../components/LeftBlock/LeftBlock"
+import MiddleBlock from "../../components/MiddleBlock/MiddleBlock"
 import './Main.css'
-import RightBlock from "./RightBlock/RightBlock";
+import RightBlock from "../../components/RightBlock/RightBlock";
 import { useEffect, useState } from "react";
-import { type Group } from './LeftBlock/Groups/Groups';
+import { type Group } from '../../components/LeftBlock/Groups/Groups';
 
 
 

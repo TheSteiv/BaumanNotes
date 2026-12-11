@@ -2,7 +2,10 @@ import { Button } from '../ui/button';
 import './Header.css';
 import { Link } from "react-router"
 
+
 function Header() {
+
+
     return (
         <header className='main-header'>
             <Link to={'/'}>
