@@ -1,15 +1,13 @@
-import LeftBlock from "../../components/LeftBlock/LeftBlock"
-import MiddleBlock from "../../components/MiddleBlock/MiddleBlock"
-import './Main.css'
+import LeftBlock from "../../components/LeftBlock/LeftBlock";
+import MiddleBlock from "../../components/MiddleBlock/MiddleBlock";
 import RightBlock from "../../components/RightBlock/RightBlock";
-import { useEffect, useState } from "react";
-import { type Group } from '../../components/LeftBlock/Groups/Groups';
-import { useTasks } from '../../providers/TasksProvider/TasksProvider'
-
-
+import './Main.css';
+import { useState } from "react";
+import { useTasks } from '../../providers/TasksProvider/TasksProvider';
 
 function Main() {
-      const { groups, addGroup, toggleGroup, toggleAllGroups } = useTasks();
+    const { groups, addGroup, toggleGroup, toggleAllGroups } = useTasks();
+    const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 
     return (
         <div className="Main">
@@ -17,11 +15,14 @@ function Main() {
                 groups={groups} 
                 onAddGroup={addGroup} 
                 onToggleGroup={toggleGroup} 
-                onToggleAll={toggleAllGroups} />
-            <MiddleBlock/>
-            <RightBlock />
+                onToggleAll={toggleAllGroups}
+                selectedDate={selectedDate}
+                onSelectDate={setSelectedDate}
+            />
+            <MiddleBlock />
+            <RightBlock selectedDate={selectedDate} />
         </div>
     );
 }
 
-export default Main
+export default Main;
