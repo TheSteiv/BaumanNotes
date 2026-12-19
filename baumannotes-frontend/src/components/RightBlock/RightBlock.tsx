@@ -78,9 +78,10 @@ function RightBlock({ selectedDate }: RightBlockProps) {
     return (
         <div className="RightBlock">
             <div className="RightBlock-header">
-                <h2>{capitalizedDate}</h2>
-                <span className="week-type-badge">Неделя: {weekLabel}</span>
+                <h2 className="RightBlock-date">{capitalizedDate}</h2>
+                <span className="week-type-badge">{weekLabel}</span>
             </div>
+
 
             {filteredLessons.length === 0 ? (
                 <p className="no-lessons">В этот день занятий нет</p>

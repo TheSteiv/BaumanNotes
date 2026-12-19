@@ -1,7 +1,7 @@
-.RightBlock{
+.RightBlock {
     background-color: var(--middle-grey-dark);
-    width:300px;
-    height: 100%;
+    width: 300px;
+    height: auto;
     margin-right: 5px;
     border-radius: 10px;
     padding: 10px;
@@ -12,11 +12,38 @@
     overflow-y: auto;
 }
 
-.day_shedule_block{
+.day_shedule_block {
     background-color: var(--dark-grey-dark);
     width: 260px;
     height: 550px;
     margin-top: 10px;
     border-radius: 10px;
     padding: 5px;
+}
+
+.RightBlock-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.RightBlock-date {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #f4f4f5;
+    white-space: nowrap;
+}
+
+.week-type-badge {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #84cc16;
+    text-transform: lowercase;
 }

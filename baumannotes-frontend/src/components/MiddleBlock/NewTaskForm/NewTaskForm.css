@@ -156,3 +156,9 @@ h2{
   opacity: 1;
 }
 
+.descriptionInput {
+    resize: vertical;
+    min-height: 70px;
+    font-family: inherit;
+    margin-top: 10px;
+}

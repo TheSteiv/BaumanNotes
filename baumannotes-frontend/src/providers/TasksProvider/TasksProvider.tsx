@@ -6,6 +6,7 @@ import { type Group } from '../../components/LeftBlock/Groups/Groups';
 export type Task = {
   id: number;
   title: string;
+  description?: string;
   completed: boolean;
   year: number;
   month: number;
@@ -41,15 +42,21 @@ const sortTasks = (tasks: Task[]) => {
 export function TasksProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
 
-  const [groups, setGroups] = useState<Group[]>([
-    { id: 1, title: 'Мои задачи', selected: true },
-  ]);
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [groups, setGroups] = useState<Group[]>(() => {
+    const savedGroups = localStorage.getItem('groups');
+    return savedGroups
+      ? JSON.parse(savedGroups)
+      : [{ id: 1, title: 'Мои задачи', selected: true }];
+  });
 
-  // Загружаем группы и задачи при входе пользователя
+  const [tasks, setTasks] = useState<Task[]>(() => {
+    const savedTasks = localStorage.getItem('tasks');
+    return savedTasks ? JSON.parse(savedTasks) : [];
+  });
+
+
   useEffect(() => {
     if (!user) {
-      // Если пользователь вышел или не авторизован — читаем из localStorage
       const savedGroups = localStorage.getItem('groups');
       const savedTasks = localStorage.getItem('tasks');
       setGroups(savedGroups ? JSON.parse(savedGroups) : [{ id: 1, title: 'Мои задачи', selected: true }]);
@@ -72,11 +79,12 @@ export function TasksProvider({ children }: { children: ReactNode }) {
             serverTasks.map((t) => ({
               id: t.id,
               title: t.title,
+              description: (t as { description?: string }).description ?? '',
               completed: t.isCompleted,
               year: t.year ?? 0,
               month: t.month ?? 0,
               day: t.day ?? 0,
-              time: t.time ? Number(t.time) : 0,
+              time: t.time !== null && t.time !== undefined ? Number(t.time) : -1,
               group: t.groupId,
             }))
           )
@@ -84,6 +92,19 @@ export function TasksProvider({ children }: { children: ReactNode }) {
       })
       .catch((err) => console.error('Ошибка загрузки данных:', err));
   }, [user]);
+
+  // Сохраняем задачи и группы в localStorage для неавторизованного режима
+  useEffect(() => {
+    if (!user) {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+  }, [tasks, user]);
+
+  useEffect(() => {
+    if (!user) {
+      localStorage.setItem('groups', JSON.stringify(groups));
+    }
+  }, [groups, user]);
 
   const addGroup = async (newGroup: Group) => {
     if (!user) {
@@ -125,17 +146,18 @@ export function TasksProvider({ children }: { children: ReactNode }) {
       year: newTask.year || null,
       month: newTask.month || null,
       day: newTask.day || null,
-      time: newTask.time ? String(newTask.time) : null,
+      time: newTask.time >= 0 ? String(newTask.time) : null,
     });
 
     const formattedTask: Task = {
       id: created.id,
       title: created.title,
+      description: newTask.description ?? '',
       completed: created.isCompleted,
       year: created.year ?? 0,
       month: created.month ?? 0,
       day: created.day ?? 0,
-      time: created.time ? Number(created.time) : 0,
+      time: created.time !== null && created.time !== undefined ? Number(created.time) : -1,
       group: created.groupId,
     };
 
