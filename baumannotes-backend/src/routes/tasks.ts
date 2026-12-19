@@ -25,6 +25,7 @@ router.get('/', async (req: AuthRequest, res: Response): Promise<void> => {
       tasks.map((t) => ({
         id: t.id,
         title: t.title,
+        description: t.description,
         isCompleted: t.completions.length > 0,
         year: t.year,
         month: t.month,
@@ -33,6 +34,7 @@ router.get('/', async (req: AuthRequest, res: Response): Promise<void> => {
         groupId: t.groupId,
       }))
     );
+
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Ошибка получения задач' });
@@ -42,7 +44,7 @@ router.get('/', async (req: AuthRequest, res: Response): Promise<void> => {
 // Создать задачу (только владелец или админ группы)
 router.post('/', async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { title, groupId, year, month, day, time } = req.body;
+    const { title, description, groupId, year, month, day, time } = req.body;
 
     if (!title || !groupId) {
       res.status(400).json({ message: 'Название задачи и groupId обязательны' });
@@ -62,6 +64,7 @@ router.post('/', async (req: AuthRequest, res: Response): Promise<void> => {
     const task = await prisma.task.create({
       data: {
         title: title.trim(),
+        description: description ? String(description).trim() : null, // <-- добавить
         groupId: Number(groupId),
         creatorId: req.userId!,
         year: year ? Number(year) : null,
@@ -101,7 +104,7 @@ router.patch('/:id', async (req: AuthRequest, res: Response): Promise<void> => {
       return;
     }
 
-    const { title, isCompleted, year, month, day, time } = req.body;
+    const { title, description, isCompleted, year, month, day, time } = req.body;
 
     // 1. Личный прогресс (чекбокс) может менять любой участник группы
     if (isCompleted !== undefined) {
@@ -119,7 +122,7 @@ router.patch('/:id', async (req: AuthRequest, res: Response): Promise<void> => {
     }
 
     // 2. Редактировать саму задачу могут только админы/владелец
-    const hasEditFields = [title, year, month, day, time].some((v) => v !== undefined);
+    const hasEditFields = [title, description, year, month, day, time].some((v) => v !== undefined);
     let updatedTask = task;
 
     if (hasEditFields) {
@@ -132,6 +135,7 @@ router.patch('/:id', async (req: AuthRequest, res: Response): Promise<void> => {
         where: { id },
         data: {
           ...(title !== undefined && { title: title.trim() }),
+          ...(description !== undefined && { description: description ? String(description).trim() : null }),
           ...(year !== undefined && { year: year ? Number(year) : null }),
           ...(month !== undefined && { month: month ? Number(month) : null }),
           ...(day !== undefined && { day: day ? Number(day) : null }),
@@ -148,6 +152,7 @@ router.patch('/:id', async (req: AuthRequest, res: Response): Promise<void> => {
     res.json({
       id: updatedTask.id,
       title: updatedTask.title,
+      description: updatedTask.description,
       isCompleted: Boolean(completion),
       year: updatedTask.year,
       month: updatedTask.month,

@@ -18,6 +18,19 @@ export type ApiGroup = {
   members: ApiGroupMember[];
 };
 
+export type ApiTask = {
+  id: number;
+  title: string;
+  description?: string | null;
+  isCompleted: boolean;
+  year: number | null;
+  month: number | null;
+  day: number | null;
+  time: string | null;
+  groupId: number;
+};
+
+
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('token');
@@ -86,48 +99,25 @@ export const api = {
     request<{ id: number }>(`/groups/${id}`, { method: 'DELETE' }),
 
   
-  getTasks: () =>
-    request<Array<{
-      id: number;
-      title: string;
-      isCompleted: boolean;
-      year: number | null;
-      month: number | null;
-      day: number | null;
-      time: string | null;
-      groupId: number;
-    }>>('/tasks'),
+  getTasks: () => request<ApiTask[]>('/tasks'),
 
   createTask: (task: {
     title: string;
+    description?: string; // <-- добавить
     groupId: number;
     year?: number | null;
     month?: number | null;
     day?: number | null;
     time?: string | null;
   }) =>
-    request<{
-      id: number;
-      title: string;
-      isCompleted: boolean;
-      year: number | null;
-      month: number | null;
-      day: number | null;
-      time: string | null;
-      groupId: number;
-    }>('/tasks', { method: 'POST', body: JSON.stringify(task) }),
+    request<ApiTask>('/tasks', { method: 'POST', body: JSON.stringify(task) }),
 
-  updateTask: (id: number, updates: Partial<{ title: string; isCompleted: boolean }>) =>
-    request<{
-      id: number;
-      title: string;
-      isCompleted: boolean;
-      year: number | null;
-      month: number | null;
-      day: number | null;
-      time: string | null;
-      groupId: number;
-    }>(`/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(updates) }),
+  updateTask: (
+    id: number,
+    updates: Partial<{ title: string; description: string; isCompleted: boolean }> // <-- добавить при необходимости
+  ) =>
+    request<ApiTask>(`/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(updates) }),
+
 
   deleteTask: (id: number) =>
     request<{ id: number }>(`/tasks/${id}`, { method: 'DELETE' }),

@@ -47,6 +47,7 @@ model GroupMember {
 model Task {
   id          Int              @id @default(autoincrement())
   title       String
+  description String?          
   year        Int?
   month       Int?
   day         Int?
@@ -57,6 +58,7 @@ model Task {
   group       TaskGroup        @relation(fields: [groupId], references: [id], onDelete: Cascade)
   completions TaskCompletion[]
 }
+
 
 
 model TaskCompletion {

@@ -161,6 +161,7 @@ export function TasksProvider({ children }: { children: ReactNode }) {
         serverTasks.map((t) => ({
           id: t.id,
           title: t.title,
+          description: (t as { description?: string }).description ?? '',
           completed: t.isCompleted,
           year: t.year ?? 0,
           month: t.month ?? 0,
@@ -195,12 +196,14 @@ export function TasksProvider({ children }: { children: ReactNode }) {
 
     const created = await api.createTask({
       title: newTask.title,
+      description: newTask.description,
       groupId: newTask.group,
       year: newTask.year || null,
       month: newTask.month || null,
       day: newTask.day || null,
       time: newTask.time >= 0 ? String(newTask.time) : null,
     });
+
 
 
     const formattedTask: Task = {
