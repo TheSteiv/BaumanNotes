@@ -1,7 +1,10 @@
 import './RightBlock.css';
 import LessonItem from './LessonItem/LessonItem';
-import { fetchShedule, type GroupScheduleData, type WeekType } from '@/api/mgtu_shedule.api';
+import { fetchShedule, type GroupScheduleData, type ScheduleItem, type WeekType } from '@/api/mgtu_shedule.api';
 import { useEffect, useState } from 'react';
+import { usePopup } from '@/providers/PopupProvider/PopupContext';
+import { useTasks } from '@/providers/TasksProvider/TasksProvider';
+import { NewTaskForm } from '../MiddleBlock/NewTaskForm/NewTaskForm';
 
 type RightBlockProps = {
     selectedDate: Date | undefined;
@@ -14,12 +17,13 @@ const ACT_TYPES: Record<string, string> = {
     generated: 'Самостоятельная',
 };
 
+// Определяем числитель ('ch') или знаменатель ('zn') для выбранной даты
 function getWeekType(date: Date): Exclude<WeekType, 'all'> {
     const year = date.getFullYear();
-    const isSpringSemester = date.getMonth() >= 1 && date.getMonth() <= 6; // Февраль - Июль
+    const isSpringSemester = date.getMonth() >= 1 && date.getMonth() <= 6;
     const semesterStart = isSpringSemester
-        ? new Date(year, 1, 9)
-        : new Date(year, 8, 1);
+        ? new Date(year, 1, 9) // 9 февраля
+        : new Date(year, 8, 1); // 1 сентября
 
     const startDay = semesterStart.getDay() || 7;
     const firstMonday = new Date(semesterStart);
@@ -35,8 +39,18 @@ function getWeekType(date: Date): Exclude<WeekType, 'all'> {
     return Math.abs(weekNumber) % 2 === 0 ? 'ch' : 'zn';
 }
 
+// Форматируем Date в строку "YYYY-MM-DD" для <input type="date"> с учётом локального часового пояса
+function formatDateForInput(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 function RightBlock({ selectedDate }: RightBlockProps) {
     const [schedule, setSchedule] = useState<GroupScheduleData | null>(null);
+    const { openPopup } = usePopup();
+    const { groups, addTask } = useTasks();
 
     useEffect(() => {
         fetchShedule().then((data) => {
@@ -75,13 +89,42 @@ function RightBlock({ selectedDate }: RightBlockProps) {
         )
         .sort((a, b) => a.time - b.time);
 
+    // Обработчик нажатия на "+" в карточке занятия
+    const handleAddLessonTask = (item: ScheduleItem) => {
+        const myTasksGroup = groups.find(
+            (g) => g.title.trim().toLowerCase() === 'мои задачи'
+        );
+
+        // Приводим startTime к формату "HH:MM" (на случай если API вернёт "8:30" без ведущего нуля)
+        const normalizedTime = item.startTime
+            ? item.startTime
+                  .split(':')
+                  .slice(0, 2)
+                  .map((part) => part.padStart(2, '0'))
+                  .join(':')
+            : '';
+
+        openPopup(
+            <NewTaskForm
+                groups={groups}
+                onAdd={addTask}
+                initialValues={{
+                    title: item.discipline.fullName,
+                    description: '',
+                    groupId: myTasksGroup ? myTasksGroup.id : groups[0]?.id,
+                    date: formatDateForInput(selectedDate),
+                    time: normalizedTime,
+                }}
+            />
+        );
+    };
+
     return (
         <div className="RightBlock">
             <div className="RightBlock-header">
                 <h2 className="RightBlock-date">{capitalizedDate}</h2>
                 <span className="week-type-badge">{weekLabel}</span>
             </div>
-
 
             {filteredLessons.length === 0 ? (
                 <p className="no-lessons">В этот день занятий нет</p>
@@ -107,6 +150,7 @@ function RightBlock({ selectedDate }: RightBlockProps) {
                             type={type}
                             teacher={teacher}
                             subject={item.discipline.fullName}
+                            onAddTask={() => handleAddLessonTask(item)}
                         />
                     );
                 })
