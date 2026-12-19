@@ -1,0 +1,51 @@
+.groupSettingsList{
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+    color: white;
+}
+
+.group-settings-card{
+    background-color: var(--middle-grey-dark);
+    width: 500px;
+    border: 1px solid var(--light-grey-dark);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.groupSettingsTitle{
+    color: var(--bright-color-dark);
+}
+
+.admin_role_button, .user_role_button{
+    width: 100px;
+    height: 30px;
+    border-radius: 10px;
+    color: black;
+}
+
+.admin_role_button{
+    background-color: red;
+}
+
+.user_role_button{
+    background-color: var(--bright-color-dark);
+    
+}
+
+.groupMemberItem{
+    display: flex; 
+    gap: 12px;
+    align-items: center;
+    justify-content:space-between;
+}
+
+.ownerbutton{
+    width: 100px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

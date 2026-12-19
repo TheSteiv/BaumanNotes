@@ -4,6 +4,9 @@ import jwt from 'jsonwebtoken';
 import { prisma } from '../prisma';
 import { authMiddleware, AuthRequest } from '../middleware/auth';
 
+const generateInviteCode = () =>
+  Math.random().toString(36).substring(2, 8).toUpperCase();
+
 const router = Router();
 
 const generateToken = (userId: number): string => {
@@ -29,25 +32,31 @@ router.post('/register', async (req, res: Response): Promise<void> => {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
-    // Создаём пользователя сразу с дефолтной группой задач
-    const user = await prisma.user.create({
+    const user = await prisma.$transaction(async (tx) => {
+    const newUser = await tx.user.create({
       data: {
         login,
         passwordHash,
         bmstuGroupId: bmstuGroupId || null,
-        groups: {
-          create: {
-            name: 'Мои задачи',
-            isDefault: true,
-          },
+      },
+      select: { id: true, login: true, bmstuGroupId: true },
+    });
+
+    await tx.taskGroup.create({
+      data: {
+        name: 'Мои задачи',
+        isDefault: true,
+        inviteCode: generateInviteCode(),
+        ownerId: newUser.id,
+        members: {
+          create: { userId: newUser.id, canEdit: true },
         },
       },
-      select: {
-        id: true,
-        login: true,
-        bmstuGroupId: true,
-      },
     });
+
+    return newUser;
+  });
+
 
     const token = generateToken(user.id);
     res.status(201).json({ token, user });

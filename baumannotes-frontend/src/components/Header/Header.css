@@ -48,3 +48,12 @@ Link:hover, button:hover{
   justify-content:space-between;
   align-items: center;
 }
+
+.headerName{
+  color: var(--bright-color-dark);
+  height:50px;
+  font-size: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

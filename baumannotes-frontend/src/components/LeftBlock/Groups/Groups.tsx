@@ -1,17 +1,31 @@
 import { useState } from "react";
 import { GroupList } from "./GroupList/GroupList";
 import { NewGroupForm } from "./NewGroupForm/NewGroupForm";
+import { AddToGroupForm } from "./AddToGroupForm/AddToGroupForm";
 import { usePopup } from '@/providers/PopupProvider/PopupContext';
 import { Button } from "@/components/ui/button"
 import "./Groups.css"
 
 
 
+export type GroupMemberInfo = {
+  userId: number;
+  login: string;
+  canEdit: boolean;
+  isOwner: boolean;
+};
+
 export type Group = {
   id: number;
   title: string;
   selected: boolean;
+  inviteCode?: string;
+  isDefault?: boolean;
+  isOwner?: boolean;
+  canEdit?: boolean;
+  members?: GroupMemberInfo[];
 };
+
 
 type GroupsProps = {
   groups: Group[];
@@ -27,9 +41,16 @@ export function Groups({ groups, onAddGroup, onToggleGroup, onToggleAll }: Group
 
     return (
         <div className="groups_block">
-          <Button onClick={() => openPopup(<NewGroupForm onAdd={onAddGroup}/>)} className='newGroupButton'>
-            Добавить группу
-          </Button>
+          <div className="newaddGroup">
+            <Button onClick={() => openPopup(<NewGroupForm onAdd={onAddGroup}/>)} 
+                    className='createGroupButton'>
+              Создать
+            </Button>
+            <Button onClick={() => openPopup(<AddToGroupForm/>)} 
+                    className='addtoGroupButton'>
+              Вступить
+            </Button>
+          </div>
           <div>
             <div className="selectAllDiv">
                 <Button

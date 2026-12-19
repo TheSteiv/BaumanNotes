@@ -1,4 +1,6 @@
 import { Button } from "@/components/ui/button";
+import { useTasks } from "@/providers/TasksProvider/TasksProvider";
+
 import "./TodoItem.css"
 import {
     Item,
@@ -16,6 +18,10 @@ type TodoItemProps = {
 };
 
 function TodoItem({ task, changeCompletedTask, onDeleteTask}: TodoItemProps) {
+    const { groups } = useTasks();
+    const group = groups.find((g) => g.id === task.group);
+    const canDelete = group?.canEdit !== false;
+
     return (
         <>
             <Item
@@ -40,27 +46,30 @@ function TodoItem({ task, changeCompletedTask, onDeleteTask}: TodoItemProps) {
                     >
                         {task.completed ? "✓" : ""}
                     </Button>
-                    <button 
-                    type="button" 
-                    className="deleteTaskButton" 
-                    aria-label="Удалить задачу"
-                    onClick={() => onDeleteTask(task)}
-                    >
-                    <svg 
-                        width="25" 
-                        height="25" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        strokeWidth="2" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round"
-                    >
-                        <path d="M3 6h18" />
-                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                    </svg>
-                    </button>
+                    {canDelete? (
+                        <button 
+                            type="button" 
+                            className="deleteTaskButton" 
+                            aria-label="Удалить задачу"
+                            onClick={() => onDeleteTask(task)}
+                            >
+                            <svg 
+                                width="25" 
+                                height="25" 
+                                viewBox="0 0 24 24" 
+                                fill="none" 
+                                stroke="currentColor" 
+                                strokeWidth="2" 
+                                strokeLinecap="round" 
+                                strokeLinejoin="round"
+                            >
+                                <path d="M3 6h18" />
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                            </svg>
+                        </button>
+                    ) : ("")}
+                    
 
                 </ItemActions>
                 

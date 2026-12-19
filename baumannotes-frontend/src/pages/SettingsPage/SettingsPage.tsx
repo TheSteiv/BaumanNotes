@@ -1,9 +1,10 @@
 import "./SettingsPage.css"
+import GroupsRoles from "@/components/GroupsRoles/GroupsRoles";
 
 function SettingsPage() {
     return (
         <>
-        <h1>НАСТРОЙКИ</h1>
+        <GroupsRoles/>
         </>
     );
 }

@@ -41,6 +41,7 @@ export function NewTaskForm({groups, onAdd}: NewTaskFormProps){
         console.log(newTask);
     }
 
+    const editableGroups = groups.filter((g) => g.canEdit !== false);
     return(
         <form onSubmit={handleSubmit}>
             <h2>Новая задача</h2>
@@ -51,7 +52,7 @@ export function NewTaskForm({groups, onAdd}: NewTaskFormProps){
             <br />
             <label htmlFor="group-select">Выберите группу: </label>
             <select id="group-select" className="group-select" name="group">
-                {groups.map((group) => (
+                {editableGroups.map((group) => (
                 <option key={group.id} value={group.id}>
                     {group.title}
                 </option>

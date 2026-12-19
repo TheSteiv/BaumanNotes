@@ -41,7 +41,7 @@ function LeftBlock({ groups, onAddGroup, onToggleGroup, onToggleAll }: LeftBlock
         </Card>
         <h1>{date?.toDateString()}</h1>
         
-        <h2>Группы {}</h2>
+        <h2>Группы</h2>
         <Groups 
           groups={groups} 
           onAddGroup={onAddGroup} 

@@ -1,0 +1,10 @@
+{
+  "name": "baumannotes-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n BACK,FRONT -c blue,green \"npm --prefix baumannotes-backend run dev\" \"npm --prefix baumannotes-frontend run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -9,7 +9,8 @@ import { useTasks } from '../../providers/TasksProvider/TasksProvider'
 
 
 function Main() {
-      const { groups, addGroup, toggleGroup, toggleAllGroups } = useTasks();
+    const { groups, addGroup, toggleGroup, toggleAllGroups } = useTasks();
+
 
     return (
         <div className="Main">

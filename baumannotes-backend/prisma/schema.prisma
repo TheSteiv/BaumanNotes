@@ -8,35 +8,63 @@ datasource db {
 }
 
 model User {
-  id            Int         @id @default(autoincrement())
-  login         String      @unique
-  passwordHash  String
-  bmstuGroupId  String?
-  createdAt     DateTime    @default(now())
+  id              Int              @id @default(autoincrement())
+  login           String           @unique
+  passwordHash    String
+  bmstuGroupId    String?
+  createdAt       DateTime         @default(now())
 
-  groups        TaskGroup[]
-  tasks         Task[]
+  ownedGroups     TaskGroup[]      @relation("GroupOwner")
+  memberships     GroupMember[]
+  createdTasks    Task[]
+  taskCompletions TaskCompletion[]
 }
 
 model TaskGroup {
-  id        Int      @id @default(autoincrement())
-  name      String
-  isDefault Boolean  @default(false)
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tasks     Task[]
+  id         Int           @id @default(autoincrement())
+  name       String
+  isDefault  Boolean       @default(false)
+  inviteCode String        @unique
+  ownerId    Int
+  owner      User          @relation("GroupOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members    GroupMember[]
+  tasks      Task[]
+}
+
+model GroupMember {
+  id       Int       @id @default(autoincrement())
+  userId   Int
+  groupId  Int
+  canEdit  Boolean   @default(false) // true = может добавлять/удалять задачи
+  joinedAt DateTime  @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group    TaskGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])
 }
 
 model Task {
-  id          Int       @id @default(autoincrement())
+  id          Int              @id @default(autoincrement())
   title       String
-  isCompleted Boolean   @default(false)
   year        Int?
   month       Int?
   day         Int?
   time        String?
-  userId      Int
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  creatorId   Int
+  creator     User             @relation(fields: [creatorId], references: [id], onDelete: Cascade)
   groupId     Int
-  group       TaskGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  group       TaskGroup        @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  completions TaskCompletion[]
+}
+
+
+model TaskCompletion {
+  id     Int  @id @default(autoincrement())
+  userId Int
+  taskId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task   Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, taskId])
 }

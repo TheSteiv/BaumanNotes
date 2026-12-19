@@ -19,11 +19,13 @@ type TasksContextType = {
   tasks: Task[];
   filteredTasks: Task[];
   addGroup: (newGroup: Group) => Promise<void>;
+  joinGroup: (code: string) => Promise<void>;
   toggleGroup: (id: number) => void;
   toggleAllGroups: () => void;
   addTask: (newTask: Task) => Promise<void>;
   deleteTask: (deletedTask: Task) => Promise<void>;
   changeCompletedTask: (id: number, completed: boolean) => Promise<void>;
+  toggleMemberAdmin: (groupId: number, targetUserId: number, currentCanEdit: boolean) => Promise<void>
 };
 
 const TasksContext = createContext<TasksContextType | null>(null);
@@ -39,7 +41,7 @@ const sortTasks = (tasks: Task[]) => {
 };
 
 export function TasksProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+  const { user, isAuthLoading } = useAuth();
 
   const [groups, setGroups] = useState<Group[]>([
     { id: 1, title: 'Мои задачи', selected: true },
@@ -48,14 +50,9 @@ export function TasksProvider({ children }: { children: ReactNode }) {
 
   // Загружаем группы и задачи при входе пользователя
   useEffect(() => {
-    if (!user) {
-      // Если пользователь вышел или не авторизован — читаем из localStorage
-      const savedGroups = localStorage.getItem('groups');
-      const savedTasks = localStorage.getItem('tasks');
-      setGroups(savedGroups ? JSON.parse(savedGroups) : [{ id: 1, title: 'Мои задачи', selected: true }]);
-      setTasks(savedTasks ? JSON.parse(savedTasks) : []);
-      return;
-    }
+
+    if (isAuthLoading){return};
+    
 
     Promise.all([api.getGroups(), api.getTasks()])
       .then(([serverGroups, serverTasks]) => {
@@ -64,8 +61,14 @@ export function TasksProvider({ children }: { children: ReactNode }) {
             id: g.id,
             title: g.name,
             selected: true,
+            isDefault: g.isDefault, // <-- и сюда
+            inviteCode: g.inviteCode,
+            isOwner: g.isOwner,
+            canEdit: g.canEdit,
+            members: g.members,
           }))
         );
+
 
         setTasks(
           sortTasks(
@@ -83,19 +86,80 @@ export function TasksProvider({ children }: { children: ReactNode }) {
         );
       })
       .catch((err) => console.error('Ошибка загрузки данных:', err));
-  }, [user]);
+  }, [user, isAuthLoading]);
 
-  const addGroup = async (newGroup: Group) => {
+const addGroup = async (newGroup: Group) => {
     if (!user) {
-      setGroups((prev) => [...prev, newGroup]);
+    alert('Войдите в аккаунт, чтобы создавать группы!');
+    return;
+  }
+
+  const created = await api.createGroup(newGroup.title);
+  setGroups((prev) => [
+    ...prev,
+    {
+      id: created.id,
+      title: created.name,
+      selected: true,
+      inviteCode: created.inviteCode,
+      isOwner: created.isOwner,
+      canEdit: created.canEdit,
+      members: created.members,
+    },
+  ]);
+  console.log(    {
+      id: created.id,
+      title: created.name,
+      selected: true,
+      inviteCode: created.inviteCode,
+      isOwner: created.isOwner,
+      canEdit: created.canEdit,
+      members: created.members,
+    });
+};
+
+
+  const joinGroup = async (code: string) => {
+    if (!user) {
+      alert('Войдите в аккаунт!');
       return;
     }
 
-    const created = await api.createGroup(newGroup.title);
-    setGroups((prev) => [
-      ...prev,
-      { id: created.id, title: created.name, selected: true },
-    ]);
+    const joined = await api.joinGroup(code);
+    setGroups((prev) => {
+      const exists = prev.some((g) => g.id === joined.id);
+      if (exists) return prev;
+
+      return [
+        ...prev,
+        {
+          id: joined.id,
+          title: joined.name,
+          selected: true,
+          inviteCode: joined.inviteCode,
+          isOwner: joined.isOwner,
+          canEdit: joined.canEdit,
+          members: joined.members,
+        },
+      ];
+    });
+
+    // Сразу подгружаем задачи из новой общей группы
+    const serverTasks = await api.getTasks();
+    setTasks(
+      sortTasks(
+        serverTasks.map((t) => ({
+          id: t.id,
+          title: t.title,
+          completed: t.isCompleted,
+          year: t.year ?? 0,
+          month: t.month ?? 0,
+          day: t.day ?? 0,
+          time: t.time ? Number(t.time) : 0,
+          group: t.groupId,
+        }))
+      )
+    );
   };
 
   const toggleGroup = (id: number) => {
@@ -115,7 +179,7 @@ export function TasksProvider({ children }: { children: ReactNode }) {
 
   const addTask = async (newTask: Task) => {
     if (!user) {
-      setTasks((prev) => sortTasks([...prev, newTask]));
+      alert('Войдите в аккаунт, чтобы сохранять задачи!');
       return;
     }
 
@@ -127,6 +191,7 @@ export function TasksProvider({ children }: { children: ReactNode }) {
       day: newTask.day || null,
       time: newTask.time ? String(newTask.time) : null,
     });
+
 
     const formattedTask: Task = {
       id: created.id,
@@ -143,6 +208,10 @@ export function TasksProvider({ children }: { children: ReactNode }) {
   };
 
   const deleteTask = async (deletedTask: Task) => {
+    if (!user) {
+      alert('Войдите в аккаунт, чтобы сохранять задачи!');
+      return;
+    }
     if (user) {
       await api.deleteTask(deletedTask.id);
     }
@@ -165,6 +234,23 @@ export function TasksProvider({ children }: { children: ReactNode }) {
     );
   };
 
+  const toggleMemberAdmin = async (groupId: number, targetUserId: number, currentCanEdit: boolean) => {
+  const nextCanEdit = !currentCanEdit;
+  await api.setMemberAdmin(groupId, targetUserId, nextCanEdit);
+
+  setGroups((prev) =>
+    prev.map((group) => {
+      if (group.id !== groupId) return group;
+      return {
+        ...group,
+        members: group.members?.map((m) =>
+          m.userId === targetUserId ? { ...m, canEdit: nextCanEdit } : m
+        ),
+      };
+    })
+  );
+};
+
   const selectedGroupIds = groups
     .filter((group) => group.selected)
     .map((group) => group.id);
@@ -180,11 +266,13 @@ export function TasksProvider({ children }: { children: ReactNode }) {
         tasks,
         filteredTasks,
         addGroup,
+        joinGroup,
         toggleGroup,
         toggleAllGroups,
         addTask,
         deleteTask,
         changeCompletedTask,
+        toggleMemberAdmin
       }}
     >
       {children}
