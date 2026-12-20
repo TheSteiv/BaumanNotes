@@ -70,3 +70,24 @@ model TaskCompletion {
 
   @@unique([userId, taskId])
 }
+
+
+model UniversityGroups {
+  id          String   @id @default(uuid())
+  bmstuUuid   String   @unique 
+  name        String   @unique 
+  faculty     String?          
+  facultyName String?          
+  department  String?          
+  course      Int?             
+  semester    Int?             
+  updatedAt   DateTime @updatedAt
+}
+
+
+model CachedSchedule {
+  groupUuid String   @id
+  title     String
+  schedule  Json
+  updatedAt DateTime @updatedAt
+}

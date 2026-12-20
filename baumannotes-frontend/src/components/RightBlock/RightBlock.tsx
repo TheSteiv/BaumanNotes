@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { usePopup } from '@/providers/PopupProvider/PopupContext';
 import { useTasks } from '@/providers/TasksProvider/TasksProvider';
 import { NewTaskForm } from '../MiddleBlock/NewTaskForm/NewTaskForm';
+import { useAuth } from '@/providers/AuthProvider/AuthProvider';
 
 type RightBlockProps = {
     selectedDate: Date | undefined;
@@ -51,14 +52,34 @@ function RightBlock({ selectedDate }: RightBlockProps) {
     const [schedule, setSchedule] = useState<GroupScheduleData | null>(null);
     const { openPopup } = usePopup();
     const { groups, addTask } = useTasks();
+    const { user, isAuthLoading } = useAuth();
+    const [isLoading, setIsLoading] = useState(false);  
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        fetchShedule().then((data) => {
-            setSchedule(data);
-        });
-    }, []);
+        if (isAuthLoading) return;
+        if (!user?.bmstuGroupId) {
+            setSchedule(null);
+            return;
+        } 
 
-    if (!schedule) {
+        let isCancelled = false;
+        setIsLoading(true);
+        setError(null);
+
+        fetchShedule(user.bmstuGroupId)
+            .then((data) => {
+            if (!isCancelled) setSchedule(data);
+            })
+            .catch((err) => {
+            if (!isCancelled) setError('Не удалось загрузить расписание');
+            })
+            .finally(() => {
+            if (!isCancelled) setIsLoading(false);
+        });
+    }, [user?.bmstuGroupId, isAuthLoading]);
+
+    if (isAuthLoading || isLoading) {
         return <div className="RightBlock">Загрузка расписания...</div>;
     }
 
@@ -68,6 +89,14 @@ function RightBlock({ selectedDate }: RightBlockProps) {
                 <h2>Выберите дату в календаре</h2>
             </div>
         );
+    }
+
+    if (error) {
+        return <div className="RightBlock">{error}</div>;
+    }
+
+    if (!schedule) {
+        return <div className="RightBlock">Нет расписания</div>
     }
 
     const dayOfWeek = selectedDate.getDay() === 0 ? 7 : selectedDate.getDay();

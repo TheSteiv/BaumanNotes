@@ -7,6 +7,8 @@ import { createProxyMiddleware } from 'http-proxy-middleware';
 import authRoutes from './routes/auth';
 import groupRoutes from './routes/groups';
 import taskRoutes from './routes/tasks';
+import universityGroupsRouter from './routes/universityGroups';
+import sheduleRoutes from './routes/shedule';
 
 dotenv.config();
 
@@ -34,6 +36,8 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/groups', groupRoutes);
 app.use('/api/tasks', taskRoutes);
+app.use('/api/university-groups', universityGroupsRouter);
+app.use('/api/shedule', sheduleRoutes);
 
 // Раздаём собранный фронтенд на сервере, если существует папка public
 const publicPath = path.resolve(process.cwd(), 'public');

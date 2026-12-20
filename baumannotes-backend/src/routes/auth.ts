@@ -32,6 +32,16 @@ router.post('/register', async (req, res: Response): Promise<void> => {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
+    if (bmstuGroupId) {
+      const groupExists = await prisma.universityGroups.findUnique({
+        where: { bmstuUuid: bmstuGroupId },
+      });
+      if (!groupExists) {
+        res.status(400).json({ message: 'Выбранная учебная группа не найдена' });
+        return;
+      }
+    }
+
     const user = await prisma.$transaction(async (tx) => {
     const newUser = await tx.user.create({
       data: {

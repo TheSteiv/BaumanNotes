@@ -2,6 +2,7 @@ import './LoginPage.css';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../../providers/AuthProvider/AuthProvider';
+import { GroupSelect } from "@/components/GroupSelect/GroupSelect";
 
 function LoginPage() {
   const [isRegister, setIsRegister] = useState(false);
@@ -9,6 +10,7 @@ function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [bmstuGroupId, setBmstuGroupId] = useState<string>('');
 
   const { login, register } = useAuth();
   const navigate = useNavigate();
@@ -20,7 +22,7 @@ function LoginPage() {
 
     try {
       if (isRegister) {
-        await register(username.trim(), password);
+        await register(username.trim(), password, bmstuGroupId || undefined);
       } else {
         await login(username.trim(), password);
       }
@@ -56,6 +58,10 @@ function LoginPage() {
           className='password_inp'
         />
 
+        {isRegister && (
+          <GroupSelect onSelect={(groupUuid) => setBmstuGroupId(groupUuid)} />
+        )}
+        
         {error && (
           <p className="auth-error" style={{ color: '#ff4d4f', margin: '8px 0 0', fontSize: '14px' }}>
             {error}

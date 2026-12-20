@@ -1,0 +1,44 @@
+.groupRegisterInput{
+    border: 2px solid var(--dark-grey-dark);
+    width: 200px;
+    height: 50px;
+    background-color: transparent;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    padding: 10px;
+    margin-top: 15px;
+}
+
+.groupRegisterInput:hover{
+    border: 1px solid var(--bright-color-dark);
+}
+
+.groupRegisterInput::placeholder{
+    color: var(--light-grey-dark);
+}
+
+.groupReglist{
+    position: absolute;
+    width: 100%;
+    max-height: 200px;
+    background-color: var(--middle-grey-dark);
+    color: white;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin: 0;
+    padding: 0;
+    z-index: 10;
+    
+}
+
+.groupReglist li {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.groupReglist li:hover {
+    background-color: var(--light-grey-dark);
+}

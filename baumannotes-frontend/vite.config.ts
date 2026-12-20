@@ -25,9 +25,8 @@ export default defineConfig({
       // Ваши старые правила (если они нужны для других частей)
       '/foo': 'http://localhost:4567',
       '/api': {
-        target: 'http://localhost:8080',
+        target: 'http://127.0.0.1:5000',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },
   },

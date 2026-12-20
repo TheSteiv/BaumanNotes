@@ -37,16 +37,10 @@ export interface GroupScheduleData {
   schedule: ScheduleItem[];
 }
 
-export async function fetchShedule(){
-    const response = await fetch('/lks-api/lks-back/api/v1/schedules/groups/e3b8e718-2c26-11f1-aacb-005056aae53e/public');
-    if (!response.ok) {
-        throw new Error(`Ошибка загрузки расписания: ${response.status}`);
-    }
-
-    const json = await response.json();
- 
-    return {
-        title: json.data.title,
-        schedule: json.data.schedule,
-    };
+export async function fetchShedule(groupUuid: string) {
+  const res = await fetch(`/api/shedule/${groupUuid}`); // <-- запрос на ваш бэкенд, а не /lks-api
+  if (!res.ok) {
+    throw new Error('Ошибка загрузки расписания');
+  }
+  return res.json();
 }
