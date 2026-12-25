@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* 1. Определите переменные в :root, обязательно оберните значения в hsl() */
 :root {
   --background: hsl(0 0% 100%);
   --foreground: hsl(240 10% 3.9%);
@@ -25,7 +24,6 @@
   --radius: 0.5rem;
 }
 
-/* 2. Используйте @theme inline для сопоставления переменных с утилитами Tailwind */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -51,15 +49,15 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
-/* 3. Примените базовые стили, здесь не добавляйте hsl() */
-@layer base {
-  * {
-    border-color: var(--border);
-  }
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-  }
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
 }
 
 ::-webkit-scrollbar {
@@ -77,3 +75,4 @@
     border-radius: 100px;
     cursor: pointer;
 }
+

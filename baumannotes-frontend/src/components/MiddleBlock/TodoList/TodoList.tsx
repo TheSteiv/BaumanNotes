@@ -17,7 +17,7 @@ type TodoListProps = {
 }
 
 function TodoList({ tasks, changeCompletedTask, groups, onAddTask, onDeleteTask}: TodoListProps) {
-  const { openPopup, closePopup } = usePopup();
+  const { openPopup } = usePopup();
 
   return (
     <div className="flex flex-col gap-3">
@@ -40,11 +40,17 @@ function TodoList({ tasks, changeCompletedTask, groups, onAddTask, onDeleteTask}
             prevTask.month !== task.month ||
             prevTask.day !== task.day
 
-          const formattedDate = `${String(task.day).padStart(2, "0")}.${String(task.month).padStart(2, "0")}.${task.year}`
+          const formattedDate = 
+            `${String(task.day).padStart(2, "0")}.${String(task.month).padStart(2, "0")}.${task.year}`
+          
+          const hasDate =
+            task.year !== null &&
+            task.month !== null &&
+            task.day !== null;
 
           return (
             <li key={task.id}>
-              {isNewDate && (
+              {hasDate && isNewDate && (
                 <h3 className="mt-2 mb-1 text-sm font-medium text-zinc-400">
                   {formattedDate}
                 </h3>

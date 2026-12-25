@@ -32,9 +32,9 @@ export function NewTaskForm({ groups, onAdd, initialValues }: NewTaskFormProps) 
         const dateValue = (elements.namedItem('date') as HTMLInputElement).value;
         const timeValue = (elements.namedItem('time') as HTMLInputElement).value;
 
-        const [year = 0, month = 0, day = 0] = dateValue
+        const [year, month, day] = dateValue
             ? dateValue.split('-').map(Number)
-            : [];
+            : [null, null, null];
 
         const [hours, minutes] = timeValue
             ? timeValue.split(':').map(Number)

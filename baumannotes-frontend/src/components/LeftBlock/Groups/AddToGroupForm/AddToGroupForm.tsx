@@ -1,17 +1,11 @@
-import { useState } from "react";
 import "./AddToGroupForm.css"
 import { useTasks } from "@/providers/TasksProvider/TasksProvider"; 
 import { usePopup } from '@/providers/PopupProvider/PopupContext';
 
-type Group = {
-  id: number;
-  title: string;
-  selected: boolean;
-};
 
 export function AddToGroupForm(){
-    const { openPopup, closePopup } = usePopup();
-    const { groups, joinGroup } = useTasks();
+    const { closePopup } = usePopup();
+    const { joinGroup } = useTasks();
     
 
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {

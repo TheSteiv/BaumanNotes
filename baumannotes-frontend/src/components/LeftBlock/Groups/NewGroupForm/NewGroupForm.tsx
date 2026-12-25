@@ -1,4 +1,3 @@
-import { useState } from "react";
 import "./NewGroupForm.css"
 import { usePopup } from '@/providers/PopupProvider/PopupContext';
 
@@ -13,7 +12,7 @@ type NewGroupFormProps = {
 };
 
 export function NewGroupForm({ onAdd }: NewGroupFormProps){
-    const { openPopup, closePopup } = usePopup();
+    const { closePopup } = usePopup();
     
 
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {

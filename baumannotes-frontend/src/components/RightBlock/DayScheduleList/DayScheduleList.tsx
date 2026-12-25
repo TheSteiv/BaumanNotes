@@ -16,8 +16,7 @@ function DayScheduleList({
     room,
     type,
     teacher,
-    subject,
-    onAddTask
+    subject
 }: DayScheduleListProps) {
     return (
         <div>

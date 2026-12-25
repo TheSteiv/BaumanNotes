@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { GroupList } from "./GroupList/GroupList";
 import { NewGroupForm } from "./NewGroupForm/NewGroupForm";
 import { AddToGroupForm } from "./AddToGroupForm/AddToGroupForm";
@@ -35,7 +34,7 @@ type GroupsProps = {
 };
 
 export function Groups({ groups, onAddGroup, onToggleGroup, onToggleAll }: GroupsProps){
-    const { openPopup, closePopup } = usePopup();
+    const { openPopup } = usePopup();
 
     const allSelected = groups.length > 0 && groups.every((g) => g.selected);
 

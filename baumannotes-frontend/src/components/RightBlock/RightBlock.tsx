@@ -71,7 +71,7 @@ function RightBlock({ selectedDate }: RightBlockProps) {
             .then((data) => {
             if (!isCancelled) setSchedule(data);
             })
-            .catch((err) => {
+            .catch(() => {
             if (!isCancelled) setError('Не удалось загрузить расписание');
             })
             .finally(() => {

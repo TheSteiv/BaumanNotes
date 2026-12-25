@@ -8,9 +8,9 @@ export type Task = {
   title: string;
   description?: string;
   completed: boolean;
-  year: number;
-  month: number;
-  day: number;
+  year: number | null;
+  month: number | null;
+  day: number | null;
   time: number;
   group: number;
 };
@@ -32,37 +32,52 @@ type TasksContextType = {
 const TasksContext = createContext<TasksContextType | null>(null);
 
 const sortTasks = (tasks: Task[]) => {
-  return [...tasks].sort(
-    (a, b) =>
-      a.year - b.year ||
-      a.month - b.month ||
-      a.day - b.day ||
-      a.time - b.time
-  );
+  const getDateKey = (task: Task): number | null => {
+    if (task.year === null || task.month === null || task.day === null) {
+      return null;
+    }
+
+    return task.year * 10000 + task.month * 100 + task.day;
+  };
+
+   return [...tasks].sort((a, b) => {
+    const dateA = getDateKey(a);
+    const dateB = getDateKey(b);
+
+    if (dateA === null && dateB !== null) return -1;
+    if (dateA !== null && dateB === null) return 1;
+
+    if (dateA !== null && dateB !== null) {
+      return dateA - dateB || a.time - b.time;
+    }
+
+    return a.time - b.time;
+  });
 };
 
 export function TasksProvider({ children }: { children: ReactNode }) {
   const { user, isAuthLoading } = useAuth();
 
-  const [groups, setGroups] = useState<Group[]>(() => {
-    const savedGroups = localStorage.getItem('groups');
-    return savedGroups
-      ? JSON.parse(savedGroups)
-      : [{ id: 1, title: 'Мои задачи', selected: true }];
-  });
+  const [groups, setGroups] = useState<Group[]>([]);
 
-  const [tasks, setTasks] = useState<Task[]>(() => {
-    const savedTasks = localStorage.getItem('tasks');
-    return savedTasks ? JSON.parse(savedTasks) : [];
-  });
+  const [tasks, setTasks] = useState<Task[]>([]);
 
 
   useEffect(() => {
+    
     if (isAuthLoading){return};
     
+    if (!user){
+      setGroups([]);
+      setTasks([]);
+      return;
+    };
 
+    let isCancelled: boolean = false;
+    
     Promise.all([api.getGroups(), api.getTasks()])
       .then(([serverGroups, serverTasks]) => {
+        if (isCancelled) return;
         setGroups(
           serverGroups.map((g) => ({
             id: g.id,
@@ -84,9 +99,9 @@ export function TasksProvider({ children }: { children: ReactNode }) {
               title: t.title,
               description: (t as { description?: string }).description ?? '',
               completed: t.isCompleted,
-              year: t.year ?? 0,
-              month: t.month ?? 0,
-              day: t.day ?? 0,
+              year: t.year,
+              month: t.month,
+              day: t.day,
               time: t.time !== null && t.time !== undefined ? Number(t.time) : -1,
               group: t.groupId,
             }))
@@ -94,6 +109,8 @@ export function TasksProvider({ children }: { children: ReactNode }) {
         );
       })
       .catch((err) => console.error('Ошибка загрузки данных:', err));
+    
+      return ()=>{isCancelled = true}
   }, [user, isAuthLoading]);
 
 
@@ -117,15 +134,6 @@ export function TasksProvider({ children }: { children: ReactNode }) {
       members: created.members,
     },
   ]);
-  console.log(    {
-      id: created.id,
-      title: created.name,
-      selected: true,
-      inviteCode: created.inviteCode,
-      isOwner: created.isOwner,
-      canEdit: created.canEdit,
-      members: created.members,
-    });
 };
 
 
@@ -163,9 +171,9 @@ export function TasksProvider({ children }: { children: ReactNode }) {
           title: t.title,
           description: (t as { description?: string }).description ?? '',
           completed: t.isCompleted,
-          year: t.year ?? 0,
-          month: t.month ?? 0,
-          day: t.day ?? 0,
+          year: t.year,
+          month: t.month,
+          day: t.day,
           time: t.time ? Number(t.time) : 0,
           group: t.groupId,
         }))
@@ -211,9 +219,9 @@ export function TasksProvider({ children }: { children: ReactNode }) {
       title: created.title,
       description: newTask.description ?? '',
       completed: created.isCompleted,
-      year: created.year ?? 0,
-      month: created.month ?? 0,
-      day: created.day ?? 0,
+      year: created.year,
+      month: created.month,
+      day: created.day,
       time: created.time !== null && created.time !== undefined ? Number(created.time) : -1,
       group: created.groupId,
     };
